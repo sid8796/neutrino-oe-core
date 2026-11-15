@@ -39,6 +39,15 @@ configure() (
 ) 9>"$state/ifup.lock"
 
 case "${1:-}" in
+    deconfig)
+        [ "${interface:-}" = wlan0 ] || exit 1
+        ip -4 addr flush dev wlan0
+        ;;
+    bound|renew)
+        [ "${interface:-}" = wlan0 ] || exit 1
+        exec /usr/share/udhcpc/default.script "$1"
+        ;;
+    leasefail|nak) exit 0 ;;
     wlan0)
         case "${2:-}" in
             CONNECTED) touch "$state/wlan0.connected" ;;
@@ -106,8 +115,18 @@ case "${1:-}" in
         umask 077
         awk '$1=="auto" { out=$1; for(i=2;i<=NF && $i !~ /^#/;i++) if($i!="wlan0" && $i!="eth0") out=out " " $i; if(out!=$1) print out; next } {print}' \
             "$interfaces" >"$state/interfaces-base"
-        awk '$1=="iface" {wlan=($2=="wlan0")} wlan && $1=="pre-up" && $2=="/etc/network/pre-wlan0.sh" {next} {print}' \
-            "$interfaces" >"$state/interfaces-event"
+        # wpa_supplicant already owns wlan0 when this configuration is used.
+        awk -v helper="$0" '
+            $1=="iface" {
+                wlan=($2=="wlan0")
+                if (wlan && $3=="inet" && $4=="dhcp") {
+                    print "iface wlan0 inet manual"
+                    print "    up /sbin/udhcpc -n -t 3 -T 3 -p /var/run/udhcpc.wlan0.pid -i wlan0 -s " helper
+                    next
+                }
+            }
+            wlan && ($1 ~ /^wpa-/ || ($1=="pre-up" && $2=="/etc/network/pre-wlan0.sh")) {next}
+            {print}' "$interfaces" >"$state/interfaces-event"
         if /sbin/ifup -i "$state/interfaces-base" -a; then rc=0; else rc=$?; fi
         if automatic wlan0 && grep -q '^[[:space:]]*network[[:space:]]*=' /etc/wpa_supplicant.conf 2>/dev/null; then
             "$0" wifi </dev/null >/dev/console 2>&1 &

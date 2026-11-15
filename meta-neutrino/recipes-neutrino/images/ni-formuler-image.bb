@@ -3,8 +3,8 @@ LICENSE = "MIT"
 COMPATIBLE_MACHINE = "^(formuler1|formuler3|formuler4|formuler4turbo)$"
 inherit core-image
 require ni-timezones.inc
-IMAGE_FEATURES += "ssh-server-dropbear debug-tweaks"
-IMAGE_INSTALL += "ni-neutrino ni-formuler-init ca-certificates kmod init-ifupdown iproute2 ethtool"
+IMAGE_FEATURES += "ssh-server-dropbear debug-tweaks package-management"
+IMAGE_INSTALL += "ni-neutrino ni-formuler-init ca-certificates kmod init-ifupdown iproute2 ethtool lua-json"
 # Use the OpenPLi kernel-module recipe, compiled against the Formuler kernel.
 IMAGE_INSTALL += "kernel-module-88x2bu wpa-supplicant iw"
 IMAGE_INSTALL += "neutrino-plugin-softcams-oscam-emu neutrino-plugin-softcams-cccam"

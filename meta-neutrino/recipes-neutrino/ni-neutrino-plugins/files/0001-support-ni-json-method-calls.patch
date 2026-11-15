@@ -1,0 +1,14 @@
+Support Lua method calls from NI plugins while retaining the rxi function API.
+
+Upstream-Status: Inappropriate [NI plugin API compatibility]
+
+--- a/json.lua
++++ b/json.lua
+@@ -134 +134,2 @@
+-function json.encode(val)
++function json.encode(val, value)
++  if val == json then val = value end
+@@ -387 +388,2 @@
+-function json.decode(str)
++function json.decode(str, value)
++  if str == json then str = value end

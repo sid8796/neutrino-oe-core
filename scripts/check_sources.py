@@ -36,7 +36,7 @@ def main():
         recipe = (BUNDLE / 'meta-neutrino/recipes-multimedia' / package / (package + '_git.bb')).read_text()
         assert f'SRCREV = "{revision}"' in recipe, package
         print(package + ': recipe revision matches source lock')
-    for path in (p for layer in ('meta-neutrino', 'meta-formuler', 'meta-softcams') for p in (BUNDLE / layer).rglob('*')):
+    for path in (p for layer in ('meta-neutrino', 'meta-formuler') for p in (BUNDLE / layer).rglob('*')):
         if not path.is_file() or '__pycache__' in path.parts:
             continue
         if path.suffix in ('.sh', '.py', '.bb', '.bbappend', '.conf', '.patch') or path.name.startswith('ni-neutrino'):

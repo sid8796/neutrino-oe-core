@@ -11,7 +11,7 @@ for name,data in json.loads((root/'sources.lock.json').read_text()).items():
     if rev!=data['rev']:raise SystemExit('Wrong submodule revision: '+name)
 build=Path(a.build_dir).expanduser().resolve();conf=build/'conf';conf.mkdir(parents=True,exist_ok=True)
 if (conf/'local.conf').exists():raise SystemExit('Build already configured; refusing to overwrite local.conf')
-layers=['openembedded-core/meta','meta-openembedded/meta-oe','meta-openembedded/meta-python','meta-openembedded/meta-networking','meta-openembedded/meta-multimedia','meta-formuler','meta-neutrino','meta-softcams']
+layers=['openembedded-core/meta','meta-openembedded/meta-oe','meta-openembedded/meta-python','meta-openembedded/meta-networking','meta-openembedded/meta-multimedia','meta-formuler','meta-neutrino']
 (conf/'bblayers.conf').write_text('LCONF_VERSION = "7"\nBBPATH = "${TOPDIR}"\nBBFILES = ""\nBBLAYERS = "'+' '.join(str(root/x) for x in layers)+'"\n')
 cpus=os.cpu_count() or 1;memory=os.sysconf('SC_PAGE_SIZE')*os.sysconf('SC_PHYS_PAGES')
 jobs=a.jobs or max(1,min(cpus,memory//(3*1024**3)))

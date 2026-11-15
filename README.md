@@ -26,7 +26,8 @@ openembedded-core/       # закреплённый подмодуль
 meta-openembedded/       # закреплённый подмодуль; выбранные слои библиотек
 meta-formuler/           # BSP для четырёх моделей Formuler
 meta-neutrino/           # GUI/HAL-рецепты, общие зависимости, distro и образ
-meta-softcams/           # необязательные рецепты OSCam-Emu и CCcam
+  recipes-neutrino/images/           # образ Formuler и часовые пояса
+  recipes-neutrino/neutrino-softcams/  # OSCam-Emu, CCcam и Camd control
 scripts/
 ```
 
@@ -94,7 +95,16 @@ git push origin formuler3
 sources.lock.json. Затем проверьте оставшиеся внешние патчи, разбор BitBake,
 сборку и оборудование. Закреплённая сборка не меняется автоматически после push.
 
+## Пакеты IPK
+
+Образ сохраняет локальную базу установленных пакетов. На ресивере можно
+выполнить `opkg list-installed` и установить совместимый локальный IPK
+через `opkg install /tmp/package.ipk`. Адреса онлайн-фидов задаются отдельно.
+
 ## Softcam
+
+При обновлении существующей сборки уберите `meta-softcams` из
+`conf/bblayers.conf`. Рецепты софткамов перенесены в слой `meta-neutrino`.
 
 OSCam-Emu и CCcam входят в образ `ni-formuler-image` вместе с зависимостями.
 Собрать IPK отдельно можно следующими командами.
