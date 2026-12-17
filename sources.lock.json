@@ -2,7 +2,7 @@
   "ni-neutrino": {
     "url": "https://github.com/sid8796/ni-neutrino.git",
     "branch": "formuler3",
-    "rev": "dedd3bf0ac039a194bab5c22e604c43469dd310a",
+    "rev": "9a39dc88a718d7c99ab3b0326ea5dfb851f59221",
     "upstream_url": "https://github.com/neutrino-images/ni-neutrino.git",
     "upstream_base": "52d71f2378e454e6081ecd3410e124c495ca0341"
   },
