@@ -5,11 +5,11 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 PV = "2026.11+git"
 PR = "r1"
 SRC_URI = "git://github.com/sid8796/ni-libstb-hal.git;protocol=https;branch=formuler3"
-SRCREV = "d8f516892df261fd599142564ca095581abf36c0"
+SRCREV = "9d9d572316fdf63885043314a3d3402f5aec65f2"
 S = "${WORKDIR}/git"
 COMPATIBLE_MACHINE = "^(formuler1|formuler3|formuler4|formuler4turbo)$"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
-DEPENDS = "ffmpeg ni-openthreads libass libpng zlib"
+DEPENDS = "curl ffmpeg ni-openthreads libass libpng zlib"
 
 inherit autotools pkgconfig
 
