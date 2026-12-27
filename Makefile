@@ -35,8 +35,8 @@ init: submodules
 	done
 
 image: init
-	@. scripts/env.sh "$(BUILD_DIR)" && bitbake $(IMAGE_TARGET)
+	@bash -c 'source scripts/env.sh "$(BUILD_DIR)" && bitbake "$(IMAGE_TARGET)"'
 
 feed: init
-	@. scripts/env.sh "$(BUILD_DIR)" && bitbake $(FEED_TARGET)
+	@bash -c 'source scripts/env.sh "$(BUILD_DIR)" && bitbake "$(FEED_TARGET)"'
 
