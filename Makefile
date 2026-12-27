@@ -7,7 +7,7 @@ NR_CPU := $(shell nproc 2>/dev/null || echo 1)
 BB_NUMBER_THREADS ?= $(NR_CPU)
 PARALLEL_MAKE ?= -j $(NR_CPU)
 IMAGE_TARGET ?= ni-formuler-image
-FEED_TARGET ?= package-index
+FEED_TARGET ?= ni-formuler-feed
 EXTRA_LAYERS ?=
 SETUP_ARGS ?=
 

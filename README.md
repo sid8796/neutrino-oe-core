@@ -53,7 +53,14 @@ Makefile сам синхронизирует и инициализирует в�
 каталог сборки и запускает BitBake. Текущие значения MACHINE:
 `formuler1`, `formuler3`, `formuler4` и `formuler4turbo`. Цель `image`
 собирает `ni-formuler-image`; цель `feed` строит индекс IPK-пакетов через
-`bitbake package-index`.
+`bitbake ni-formuler-feed`. Эта цель собирает указанные ниже feed-пакеты,
+затем обновляет индексы `Packages.gz`.
+
+Рецепт `ni-formuler-feed` наследует стандартный `package-index` и по умолчанию
+обеспечивает пакетами OSCam-Emu, CCcam и `ni-camd-control`. Дополнительные
+рецепты для feed можно перечислить в `FORMULER_FEED_PACKAGES` в `local.conf`.
+IPK-файлы и индексы сохраняются в `build/<MACHINE>/tmp/deploy/ipk/`: общие
+пакеты в `all/`, архитектурные — в `mips32el/`, машинные — в каталоге модели.
 
 Параллельность по умолчанию настроена как в OpenPLi: `BB_NUMBER_THREADS` и
 `PARALLEL_MAKE` используют число CPU, доступное команде `nproc`. Чтобы задать
