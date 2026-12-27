@@ -3,6 +3,9 @@
 MACHINE ?= formuler3
 BUILD_DIR ?= $(CURDIR)/build/$(MACHINE)
 PYTHON ?= python3
+NR_CPU := $(shell nproc 2>/dev/null || echo 1)
+BB_NUMBER_THREADS ?= $(NR_CPU)
+PARALLEL_MAKE ?= -j $(NR_CPU)
 IMAGE_TARGET ?= ni-formuler-image
 FEED_TARGET ?= package-index
 EXTRA_LAYERS ?=
@@ -15,7 +18,7 @@ all: image
 
 help:
 	@echo 'Usage: MACHINE=<model> make image|feed'
-	@echo 'Optional: BUILD_DIR=... IMAGE_TARGET=... FEED_TARGET=... EXTRA_LAYERS="..."'
+	@echo 'Optional: BB_NUMBER_THREADS=... PARALLEL_MAKE="-j ..." BUILD_DIR=... IMAGE_TARGET=... FEED_TARGET=... EXTRA_LAYERS="..."'
 	@echo '  image  Configure the build and build $(IMAGE_TARGET)'
 	@echo '  feed   Configure the build and run $(FEED_TARGET)'
 
@@ -33,6 +36,8 @@ init: submodules
 			echo "BBLAYERS += \"$$layer\"" >> "$(BUILD_DIR)/conf/bblayers.conf"; \
 		fi; \
 	done
+	@sed -i '/^MACHINE = /d; /^BB_NUMBER_THREADS = /d; /^PARALLEL_MAKE = /d' "$(BUILD_DIR)/conf/local.conf"
+	@printf 'MACHINE = "%s"\nBB_NUMBER_THREADS = "%s"\nPARALLEL_MAKE = "%s"\n' "$(MACHINE)" "$(BB_NUMBER_THREADS)" "$(PARALLEL_MAKE)" >> "$(BUILD_DIR)/conf/local.conf"
 
 image: init
 	@bash -c 'source scripts/env.sh "$(BUILD_DIR)" && bitbake "$(IMAGE_TARGET)"'

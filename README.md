@@ -42,12 +42,6 @@ python3-jinja2, socat, texinfo, unzip, wget, xz-utils, zstd, lz4,
 libacl1, libssl-dev, zip, gettext, subversion, default-jre-headless.
 На build host должна быть доступна en_US.UTF-8.
 
-Недостающие host tools на Ubuntu 24.04 можно установить так (пакет `lz4` предоставляет `lz4c`):
-
-```sh
-sudo apt-get install -y chrpath cpio diffstat lz4 default-jre-headless subversion unzip gettext zip
-```
-
 ```sh
 git clone https://github.com/sid8796/neutrino-oe-core.git
 cd neutrino-oe-core
@@ -60,6 +54,14 @@ Makefile сам синхронизирует и инициализирует в�
 `formuler1`, `formuler3`, `formuler4` и `formuler4turbo`. Цель `image`
 собирает `ni-formuler-image`; цель `feed` строит индекс IPK-пакетов через
 `bitbake package-index`.
+
+Параллельность по умолчанию настроена как в OpenPLi: `BB_NUMBER_THREADS` и
+`PARALLEL_MAKE` используют число CPU, доступное команде `nproc`. Чтобы задать
+значения вручную, передайте переменные при запуске `make`, например:
+
+```sh
+MACHINE=formuler3 BB_NUMBER_THREADS=4 PARALLEL_MAKE="-j 8" make image
+```
 
 По умолчанию каталог сборки — `build/<MACHINE>`. Его можно изменить:
 
