@@ -43,20 +43,41 @@ libacl1, libssl-dev, zip, gettext, subversion, default-jre-headless.
 На build host должна быть доступна en_US.UTF-8.
 
 ```sh
-git clone --recurse-submodules https://github.com/sid8796/neutrino-oe-core.git
+git clone https://github.com/sid8796/neutrino-oe-core.git
 cd neutrino-oe-core
-python3 scripts/setup.py --machine formuler3 --build-dir "$HOME/neutrino-build"
-source scripts/env.sh "$HOME/neutrino-build"
-bitbake -p
-bitbake ni-formuler-image
+MACHINE=formuler3 make image
+MACHINE=formuler3 make feed
 ```
 
-setup.py определяет CPU/RAM и ограничивает параллельные задачи по памяти.
-Для повторного использования кэша укажите --downloads и --sstate.
-Для другой модели укажите `--machine formuler1`, `--machine formuler4` или
-`--machine formuler4turbo` и используйте отдельный каталог сборки.
-Существующий каталог можно настроить через `MACHINE` в `conf/local.conf`.
+Makefile сам синхронизирует и инициализирует все подмодули, настраивает
+каталог сборки и запускает BitBake. Текущие значения MACHINE:
+`formuler1`, `formuler3`, `formuler4` и `formuler4turbo`. Цель `image`
+собирает `ni-formuler-image`; цель `feed` строит индекс IPK-пакетов через
+`bitbake package-index`.
+
+По умолчанию каталог сборки — `build/<MACHINE>`. Его можно изменить:
+
+```sh
+MACHINE=formuler3 BUILD_DIR="$HOME/neutrino-build-clean" make image
+MACHINE=formuler3 BUILD_DIR="$HOME/neutrino-build-clean" make feed
+```
+
+Для другой модели замените значение `MACHINE` в командах `make`. Для
+изолированной сборки задайте отдельный `BUILD_DIR`.
 Цель `ni-formuler3-image` также доступна при `MACHINE = "formuler3"`.
+
+Makefile не привязан к конкретной линейке ресиверов. Для будущего слоя,
+например `meta-vu`, можно передать дополнительные слои и переопределить цели:
+
+```sh
+MACHINE=vuplus4k EXTRA_LAYERS="$PWD/meta-vu" IMAGE_TARGET=vuplus-image make image
+MACHINE=vuplus4k EXTRA_LAYERS="$PWD/meta-vu" make feed
+```
+
+Новый слой должен быть добавлен в репозиторий (или объявлен как подмодуль),
+а его MACHINE и recipes — поддержаны Yocto слоями проекта. Для новой модели
+также нужно добавить её в `scripts/setup.py`, где сейчас задан список Formuler.
+Подмодули, объявленные в `.gitmodules`, Makefile обновляет рекурсивно.
 
 USB ZIP находится в `tmp/deploy/images/<MACHINE>/`. Для проверки ZIP на F3
 используйте `python3 scripts/check_deploy.py /путь/к/архиву.zip`.
@@ -119,3 +140,5 @@ OSCam: /var/tuxbox/config/oscam-emu/oscam.conf, oscam.server, oscam.user.
 Управление OSCam доступно в меню «Сервис → Camd control». При запуске образа OSCam стартует, если был включён в меню.
 CCcam: /var/keys/CCcam.cfg. Учётные данные не поставляются. Управление:
 /etc/init.d/softcam.oscam-emu или /etc/init.d/softcam.cccam.
+
+
