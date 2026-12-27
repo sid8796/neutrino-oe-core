@@ -28,6 +28,7 @@ meta-formuler/           # BSP для четырёх моделей Formuler
 meta-neutrino/           # GUI/HAL-рецепты, общие зависимости, distro и образ
   recipes-neutrino/images/           # образ Formuler и часовые пояса
   recipes-neutrino/neutrino-softcams/  # OSCam-Emu, CCcam и Camd control
+  recipes-devtools/lua/               # Lua runtime modules и NI compatibility patch
 scripts/
 ```
 
