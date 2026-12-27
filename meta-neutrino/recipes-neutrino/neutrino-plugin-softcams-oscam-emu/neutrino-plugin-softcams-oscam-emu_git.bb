@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/oscam-mirror/oscam-emu"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
 PV = "1.0+git"
-SRC_URI = "git://github.com/oscam-mirror/oscam-emu.git;protocol=https;branch=master file://softcam.oscam-emu file://oscam.conf"
+SRC_URI = "git://github.com/oscam-mirror/oscam-emu.git;protocol=https;branch=master file://softcam.oscam-emu file://oscam.conf file://oscam.server file://oscam.srvid file://oscam.user file://oscam.dvbapi file://oscam.provid"
 SRCREV = "ad7588c6dd83f3780812580c9a2e63b603680106"
 S = "${WORKDIR}/git"
 inherit cmake
@@ -15,13 +15,16 @@ do_configure:prepend() {
     sed -i '/^[[:space:]]*set (CMAKE_EXE_LINKER_FLAGS "-s")$/d' "${S}/CMakeLists.txt"
 }
 do_install() {
-    install -d ${D}${bindir} ${D}${sysconfdir}/init.d ${D}/var/tuxbox/config/oscam-emu
+    configdir=${D}${localstatedir}/tuxbox/config/oscam-emu
+    install -d ${D}${bindir} ${D}${sysconfdir}/init.d "$configdir"
 
-    install -m 0644 ${WORKDIR}/oscam.conf ${D}/var/tuxbox/config/oscam-emu/oscam.conf
+    for config in oscam.conf oscam.server oscam.srvid oscam.user oscam.dvbapi oscam.provid; do
+        install -m 0644 "${WORKDIR}/$config" "$configdir/$config"
+    done
     install -m 0755 ${B}/oscam ${D}${bindir}/oscam-emu
     install -d ${D}${localstatedir}/bin
     ln -s ${bindir}/oscam-emu ${D}${localstatedir}/bin/oscam
     install -m 0755 ${WORKDIR}/softcam.oscam-emu ${D}${sysconfdir}/init.d/softcam.oscam-emu
 }
 FILES:${PN} += "/var/tuxbox/config/oscam-emu ${localstatedir}/bin/oscam"
-CONFFILES:${PN} += "/var/tuxbox/config/oscam-emu/oscam.conf"
+CONFFILES:${PN} += "${localstatedir}/tuxbox/config/oscam-emu/oscam.conf ${localstatedir}/tuxbox/config/oscam-emu/oscam.server ${localstatedir}/tuxbox/config/oscam-emu/oscam.srvid ${localstatedir}/tuxbox/config/oscam-emu/oscam.user ${localstatedir}/tuxbox/config/oscam-emu/oscam.dvbapi ${localstatedir}/tuxbox/config/oscam-emu/oscam.provid"
