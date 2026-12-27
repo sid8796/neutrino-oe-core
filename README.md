@@ -38,9 +38,15 @@ scripts/
 
 Размещайте checkout внутри Linux home. Установите build-essential, chrpath,
 cpio, diffstat, file, gawk, git, locales, python3, python3-pexpect, python3-pip,
-python3-jinja2, socat, texinfo, unzip, wget, xz-utils, zstd, liblz4-tool,
+python3-jinja2, socat, texinfo, unzip, wget, xz-utils, zstd, lz4,
 libacl1, libssl-dev, zip, gettext, subversion, default-jre-headless.
 На build host должна быть доступна en_US.UTF-8.
+
+Недостающие host tools на Ubuntu 24.04 можно установить так (пакет `lz4` предоставляет `lz4c`):
+
+```sh
+sudo apt-get install -y chrpath cpio diffstat lz4 default-jre-headless subversion unzip gettext zip
+```
 
 ```sh
 git clone https://github.com/sid8796/neutrino-oe-core.git
