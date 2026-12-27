@@ -27,9 +27,11 @@ meta-openembedded/       # закреплённый подмодуль; выбр
 meta-formuler/           # BSP для четырёх моделей Formuler
 meta-neutrino/           # GUI/HAL-рецепты, общие зависимости, distro и образ
   recipes-neutrino/images/           # образ Formuler и часовые пояса
-  recipes-neutrino/neutrino-plugin-softcams-cccam/ # CCcam recipe, config и init script
-  recipes-neutrino/neutrino-plugin-softcams-oscam-emu/ # OSCam recipe, defaults и init script
-  recipes-neutrino/ni-camd-control/ # Neutrino CAM dispatcher
+  recipes-neutrino/neutrino-softcams/ # OSCam, CCcam и общий ni-camd-control
+    neutrino-plugin-softcams-cccam/ # CCcam.cfg
+    neutrino-plugin-softcams-oscam/ # OSCam config files
+    ni-camd-control/ # camd и softcam init scripts
+    softcam-support.inc
   recipes-devtools/lua/               # Lua runtime modules и NI compatibility patch
 scripts/
 ```

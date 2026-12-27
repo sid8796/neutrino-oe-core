@@ -1,4 +1,6 @@
 SUMMARY = "Optional OSCam-Emu for Neutrino"
+require softcam-support.inc
+FILESEXTRAPATHS:prepend := "${THISDIR}/neutrino-plugin-softcams-oscam:"
 HOMEPAGE = "https://github.com/oscam-mirror/oscam-emu"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"

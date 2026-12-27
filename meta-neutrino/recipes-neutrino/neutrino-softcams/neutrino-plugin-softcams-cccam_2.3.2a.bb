@@ -1,4 +1,6 @@
 SUMMARY = "Optional proprietary CCcam binary for Neutrino"
+require softcam-support.inc
+FILESEXTRAPATHS:prepend := "${THISDIR}/neutrino-plugin-softcams-cccam:"
 LICENSE = "CLOSED"
 CCCAM_VERSION = "2.3.2a"
 PV = "${CCCAM_VERSION}+git${SRCPV}"
