@@ -70,6 +70,19 @@ IPK-файлы и индексы сохраняются в `build/<MACHINE>/tmp/
 MACHINE=formuler3 BB_NUMBER_THREADS=4 PARALLEL_MAKE="-j 8" make image
 ```
 
+Кэш скачанных исходников и sstate общий для машин, как в OpenPLi:
+`sources/` и `build/sstate-cache/`. Каталоги можно переопределить через
+`DL_DIR` и `SSTATE_DIR`.
+
+Для переноса уже скачанного кэша из старой сборки F3 выполните один раз,
+когда BitBake не запущен:
+
+```sh
+mkdir -p sources build/sstate-cache
+cp -an build/formuler3/downloads/. sources/
+cp -an build/formuler3/sstate-cache/. build/sstate-cache/
+```
+
 По умолчанию каталог сборки — `build/<MACHINE>`. Его можно изменить:
 
 ```sh

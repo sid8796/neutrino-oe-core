@@ -3,6 +3,8 @@
 MACHINE ?= formuler3
 BUILD_DIR ?= $(CURDIR)/build/$(MACHINE)
 PYTHON ?= python3
+DL_DIR ?= $(CURDIR)/sources
+SSTATE_DIR ?= $(CURDIR)/build/sstate-cache
 NR_CPU := $(shell nproc 2>/dev/null || echo 1)
 BB_NUMBER_THREADS ?= $(NR_CPU)
 PARALLEL_MAKE ?= -j $(NR_CPU)
@@ -18,7 +20,7 @@ all: image
 
 help:
 	@echo 'Usage: MACHINE=<model> make image|feed'
-	@echo 'Optional: BB_NUMBER_THREADS=... PARALLEL_MAKE="-j ..." BUILD_DIR=... IMAGE_TARGET=... FEED_TARGET=... EXTRA_LAYERS="..."'
+	@echo 'Optional: DL_DIR=... SSTATE_DIR=... BB_NUMBER_THREADS=... PARALLEL_MAKE="-j ..." BUILD_DIR=... IMAGE_TARGET=... FEED_TARGET=... EXTRA_LAYERS="..."'
 	@echo '  image  Configure the build and build $(IMAGE_TARGET)'
 	@echo '  feed   Configure the build and run $(FEED_TARGET)'
 
@@ -28,7 +30,7 @@ submodules:
 
 init: submodules
 	@if [ ! -f "$(BUILD_DIR)/conf/local.conf" ]; then \
-		$(PYTHON) scripts/setup.py --machine "$(MACHINE)" --build-dir "$(BUILD_DIR)" $(SETUP_ARGS); \
+		$(PYTHON) scripts/setup.py --machine "$(MACHINE)" --build-dir "$(BUILD_DIR)" --downloads "$(DL_DIR)" --sstate "$(SSTATE_DIR)" $(SETUP_ARGS); \
 	fi
 	@for layer in $(EXTRA_LAYERS); do \
 		if [ ! -d "$$layer" ]; then echo "Layer not found: $$layer" >&2; exit 2; fi; \
@@ -36,8 +38,8 @@ init: submodules
 			echo "BBLAYERS += \"$$layer\"" >> "$(BUILD_DIR)/conf/bblayers.conf"; \
 		fi; \
 	done
-	@sed -i '/^MACHINE = /d; /^BB_NUMBER_THREADS = /d; /^PARALLEL_MAKE = /d' "$(BUILD_DIR)/conf/local.conf"
-	@printf 'MACHINE = "%s"\nBB_NUMBER_THREADS = "%s"\nPARALLEL_MAKE = "%s"\n' "$(MACHINE)" "$(BB_NUMBER_THREADS)" "$(PARALLEL_MAKE)" >> "$(BUILD_DIR)/conf/local.conf"
+	@sed -i '/^MACHINE = /d; /^BB_NUMBER_THREADS = /d; /^PARALLEL_MAKE = /d; /^DL_DIR = /d; /^SSTATE_DIR = /d' "$(BUILD_DIR)/conf/local.conf"
+	@printf 'MACHINE = "%s"\nBB_NUMBER_THREADS = "%s"\nPARALLEL_MAKE = "%s"\nDL_DIR = "%s"\nSSTATE_DIR = "%s"\n' "$(MACHINE)" "$(BB_NUMBER_THREADS)" "$(PARALLEL_MAKE)" "$(DL_DIR)" "$(SSTATE_DIR)" >> "$(BUILD_DIR)/conf/local.conf"
 
 image: init
 	@bash -c 'source scripts/env.sh "$(BUILD_DIR)" && bitbake "$(IMAGE_TARGET)"'
